@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Bebe Janine! 🎆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(250, 204, 21, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 18% 78%, rgba(236, 72, 153, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 82% 72%, rgba(56, 189, 248, 0.18) 0%, transparent 48%),
+        linear-gradient(180deg, #050716 0%, #0f102d 55%, #1b1138 100%);
+      color: #fff8e7;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 58px 16px 32px;
+    }
+
+    /* Live Fireworks Canvas */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* New Year Banderitas / Bunting */
+    .bunting-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      z-index: 15;
+      pointer-events: none;
+      overflow: hidden;
+      border-top: 3px solid rgba(250, 204, 21, 0.75);
+    }
+
+    .flag {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 32px solid var(--clr, #facc15);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+      animation: flagSway 2.4s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    @keyframes flagSway {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1.5px solid rgba(250, 204, 21, 0.68);
+      color: #fde047;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 6px 15px;
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
+      backdrop-filter: blur(6px);
+    }
+
+    .main-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 6.2vw, 2.5rem);
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fffbeb 0%, #fde047 45%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(250, 204, 21, 0.35));
+    }
+
+    .sub-caption {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-top: -6px;
+    }
+
+    /* Decorative Lantern / Balloons Row */
+    .deco-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 1.7rem;
+      animation: decoFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes decoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Live Torotot Button Card */
+    .party-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .torotot-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: #1e1b4b;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #f59e0b 100%);
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 13px 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(250, 204, 21, 0.38);
+      transition: transform 0.14s ease;
+    }
+
+    .torotot-btn:active,
+    .torotot-btn.blowing {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .torotot-icon {
+      display: inline-block;
+      font-size: 1.35rem;
+      transition: transform 0.15s ease;
+    }
+
+    .torotot-btn.blowing .torotot-icon {
+      animation: tootShake 0.12s linear infinite;
+    }
+
+    @keyframes tootShake {
+      0%, 100% { transform: rotate(-10deg) scale(1.2); }
+      50% { transform: rotate(10deg) scale(1.3); }
+    }
+
+    .firework-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 13px 18px;
+      cursor: pointer;
+    }
+
+    /* Interactive New Year Envelope */
+    .envelope-card {
+      width: 100%;
+      background: linear-gradient(155deg, rgba(255, 247, 237, 0.98) 0%, rgba(254, 240, 138, 0.96) 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 24px;
+      padding: 20px 18px;
+      color: #451a03;
+      cursor: pointer;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(250, 204, 21, 0.25);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .env-top-flap {
+      font-size: 2.7rem;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 6px 10px rgba(180, 83, 9, 0.3));
+    }
+
+    .env-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: #92400e;
+    }
+
+    .env-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #b45309;
+      margin-top: 2px;
+    }
+
+    .hint-footer {
+      position: relative;
+      z-index: 10;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      color: #fde68a;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* Confetti burst elements */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 35;
+      animation: confettiFly 1.5s cubic-bezier(0.18, 0.89, 0.32, 1) forwards;
+    }
+
+    @keyframes confettiFly {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(540deg) scale(0.7); }
+    }
+
+    /* Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 7, 22, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .letter-modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 26px;
+      padding: 24px 20px;
+      color: #3f1d0b;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    .letter-badge {
+      display: inline-block;
+      background: #fde68a;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .letter-text {
+      font-size: 0.99rem;
+      line-height: 1.78;
+      font-weight: 600;
+      color: #451a03;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #db2777 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Fireworks Canvas -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Banderitas / New Year Bunting -->
+  <div class="bunting-bar" id="buntingBar"></div>
+
+  <main class="content-layer">
+    <div class="year-badge">✨ Welcome 2027 • Happy New Year ✨</div>
+    <h1 class="main-title">Happy New Year<br />Bebe Janine! 🥰</h1>
+    <p class="sub-caption">Tap anywhere for fireworks, hihipan ang torotot, at buksan ang sulat mo!</p>
+
+    <div class="deco-row">
+      <span>🎆</span>
+      <span>🥂</span>
+      <span>🎉</span>
+      <span>🎈</span>
+      <span>✨</span>
+    </div>
+
+    <div class="party-controls">
+      <button type="button" class="torotot-btn" id="torototBtn">
+        <span class="torotot-icon">🎺</span>
+        <span>Blow Torotot!</span>
+      </button>
+      <button type="button" class="firework-btn" id="launchBtn">🎆 Fireworks!</button>
+    </div>
+
+    <div class="envelope-card" id="openEnvelopeBtn" role="button" tabindex="0" aria-label="Open New Year Envelope">
+      <div class="env-top-flap">💌</div>
+      <div class="env-title">Open Your New Year Envelope</div>
+      <div class="env-sub">May message ako para sa’yo, bebe qoh 🥰</div>
+    </div>
+  </main>
+
+  <div class="hint-footer">I-tap kahit saan sa screen para magpaputok ng fireworks 🎇</div>
+
+  <!-- Letter Modal -->
+  <div class="modal-backdrop" id="letterModal">
+    <div class="letter-modal">
+      <span class="letter-badge">💌 Para kay Bebe Janine • 2027</span>
+      <p class="letter-text">Happy New year bebe qoh tani dli kita mag sawa sa kada usad tani kon may mag abot man na problema pilion ta na e fix tanan bisan gaano man ka dyutay o kadako tani padayon tah intindihon an kada usad mapa lowest man na part even though we have a iba na ina ka busyhan pilion ta na intindihon an kada usad dli ko aram kon mapakain an aton sani sitwasyon pero dli ko pabayaan na masayang tanan ikaw la an tawo na naka intindi sakon kag naka pa sadya pasalamat ako kan lord na nakilala ko ikaw sa tuod la maalohon ako sa iba pag abot saimo ambot kuru kampante ako mag kwento kag mag pa kita kon nano ako sa personal man o sa chat kaya dako na pasalamat kon tani kon nano kita yana lets cherish and embrace what we have rn Kay sakon i dont wanna lose you bisan mahirap kakayanon ko kag bisan busy ako kakayanon ko makita kala promise ko ina as long as need mo ako adi la ems okay lets celebrate and face the incoming 2027 bisan gano man ka hirap an mga challenges na aagihan ta kaya naton ina hope na d la ini na Christmas and new year na magkakilala kita hope damo pa na masunod I love you 🥰</p>
+      <button type="button" class="close-btn" id="closeModalBtn">Close &amp; Celebrate 2027! 🎆</button>
+    </div>
+  </div>
+
+  <script>
+    // Build Banderitas
+    const buntingBar = document.getElementById('buntingBar');
+    const flagColors = ['#facc15', '#ec4899', '#38bdf8', '#a855f7', '#fb7185', '#4ade80'];
+    for (let i = 0; i < 16; i++) {
+      const flag = document.createElement('div');
+      flag.className = 'flag';
+      flag.style.setProperty('--clr', flagColors[i % flagColors.length]);
+      flag.style.animationDelay = `${i * 0.12}s`;
+      buntingBar.appendChild(flag);
+    }
+
+    // Live Fireworks Canvas Engine
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = (canvas.width = window.innerWidth);
+    let ch = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    });
+
+    const fireworks = [];
+    const particles = [];
+    const fwColors = ['#fde047', '#f472b6', '#38bdf8', '#fb923c', '#c084fc', '#4ade80', '#ffffff'];
+
+    function createFirework(targetX, targetY) {
+      const startX = cw * (0.15 + Math.random() * 0.7);
+      const tx = targetX ?? cw * (0.12 + Math.random() * 0.76);
+      const ty = targetY ?? ch * (0.12 + Math.random() * 0.45);
+      const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+      fireworks.push({
+        x: startX,
+        y: ch,
+        tx,
+        ty,
+        vx: (tx - startX) / 28,
+        vy: (ty - ch) / 28,
+        life: 28,
+        color
+      });
+    }
+
+    function explode(x, y, color) {
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.8 + Math.random() * 4.2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.018,
+          color
+        });
+      }
+    }
+
+    function animateFireworks() {
+      ctx.fillStyle = 'rgba(5, 7, 22, 0.22)';
+      ctx.fillRect(0, 0, cw, ch);
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.x += fw.vx;
+        fw.y += fw.vy;
+        fw.life--;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = fw.color;
+        ctx.fill();
+        if (fw.life <= 0) {
+          explode(fw.x, fw.y, fw.color);
+          fireworks.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    animateFireworks();
+    setInterval(() => createFirework(), 1350);
+
+    // Tap anywhere to launch firework
+    document.body.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('#openEnvelopeBtn') || e.target.closest('.letter-modal')) return;
+      createFirework(e.clientX, e.clientY);
+    });
+
+    document.getElementById('launchBtn').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => createFirework(), i * 160);
+      }
+    });
+
+    // Live Torotot Sound + Confetti Burst
+    const torototBtn = document.getElementById('torototBtn');
+    let audioCtx = null;
+
+    function playTorototSound() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc2.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+      osc.frequency.setValueAtTime(490, now + 0.42);
+      osc.frequency.exponentialRampToValueAtTime(380, now + 0.58);
+
+      osc2.frequency.setValueAtTime(680, now);
+      osc2.frequency.exponentialRampToValueAtTime(1040, now + 0.18);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+      gain.gain.setValueAtTime(0.12, now + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+
+      osc.connect(gain);
+      osc2.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 0.65);
+      osc2.stop(now + 0.65);
+    }
+
+    function spawnConfettiFrom(x, y) {
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${x}px`;
+        piece.style.top = `${y}px`;
+        piece.style.backgroundColor = fwColors[i % fwColors.length];
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+        const dist = 80 + Math.random() * 140;
+        piece.style.setProperty('--cx', `${Math.cos(angle) * dist}px`);
+        piece.style.setProperty('--cy', `${Math.sin(angle) * dist - 40}px`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1550);
+      }
+    }
+
+    torototBtn.addEventListener('click', () => {
+      torototBtn.classList.add('blowing');
+      playTorototSound();
+      const rect = torototBtn.getBoundingClientRect();
+      spawnConfettiFrom(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      createFirework();
+      setTimeout(() => torototBtn.classList.remove('blowing'), 620);
+    });
+
+    // Envelope Modal
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const letterModal = document.getElementById('letterModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    openEnvelopeBtn.addEventListener('click', () => {
+      letterModal.classList.add('open');
+      createFirework();
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      letterModal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
